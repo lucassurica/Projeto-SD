@@ -1,7 +1,10 @@
 services:
   rabbitmq:
     image: rabbitmq:3-management
-    ports: ["5672:5672", "15672:15672"]   # painel: http://localhost:15672 (guest/guest)
+    ports: ["5672:5672", "15672:15672"]   # painel: http://localhost:15672 (aluno / aluno123)
+    environment:
+      RABBITMQ_DEFAULT_USER: aluno        # o usuario 'guest' so aceita conexoes locais
+      RABBITMQ_DEFAULT_PASS: aluno123
     volumes: ["rabbit_data:/var/lib/rabbitmq"]
 volumes:
   rabbit_data:

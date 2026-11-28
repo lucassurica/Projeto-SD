@@ -71,7 +71,7 @@ def chat(stub):
 
 
 def main():
-    with grpc.insecure_channel("localhost:50051") as canal:
+    with grpc.insecure_channel("localhost:50051") as canal: # substituir localhost pelo ip, se for utilizar vpn
         stub = rpc.MensageiroStub(canal)
         acoes = {"1": unario, "2": stream_servidor, "3": stream_cliente, "4": chat}
         while True:
